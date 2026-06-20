@@ -1,0 +1,65 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// --- Paleta ---
+// Primary: teal (acento "seguridad/terminal"). Accent: blue-grey (neutro, profesional).
+// Warn: red (acciones destructivas, ej. desactivar 2FA).
+$as-primary: mat.define-palette(mat.$teal-palette, 400, 200, 700);
+$as-accent: mat.define-palette(mat.$blue-grey-palette, 300);
+$as-warn: mat.define-palette(mat.$red-palette, 400);
+
+$as-typography: mat.define-typography-config(
+  $font-family: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
+  $headline-1: mat.define-typography-level(40px, 48px, 600, 'Space Grotesk'),
+  $headline-2: mat.define-typography-level(32px, 40px, 600, 'Space Grotesk'),
+  $headline-3: mat.define-typography-level(24px, 32px, 600, 'Space Grotesk'),
+  $headline-4: mat.define-typography-level(20px, 28px, 600, 'Space Grotesk'),
+);
+
+$as-theme: mat.define-dark-theme((
+  color: (
+    primary: $as-primary,
+    accent: $as-accent,
+    warn: $as-warn,
+  ),
+  typography: $as-typography,
+  density: 0,
+));
+
+@include mat.all-component-themes($as-theme);
+
+// --- Design tokens propios (usados por los componentes custom, ej. el anillo TOTP) ---
+:root {
+  --ink-bg: #0a0e17;
+  --ink-surface: #11161f;
+  --ink-surface-raised: #161c28;
+  --ink-border: #232b3d;
+  --ink-text-primary: #e8eaed;
+  --ink-text-secondary: #8b93a7;
+  --accent-teal: #2dd4bf;
+  --accent-teal-dim: #134e4a;
+  --accent-danger: #f87171;
+  --accent-success: #4ade80;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink-bg);
+  color: var(--ink-text-primary);
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--accent-teal);
+}
